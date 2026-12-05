@@ -5,11 +5,11 @@ Match containers across documents and report differences in weights, quantities,
 
 ## Use
 
-Add the repository to your project's `Cargo.toml`:
+Add the crate to your project's `Cargo.toml`:
 
 ```toml
 [dependencies]
-docproc-core = { git = "https://github.com/Midnightcovn/docproc-core" }
+docproc-core = "0.1.0"
 ```
 
 ```rust

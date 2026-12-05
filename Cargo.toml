@@ -6,6 +6,7 @@ license = "GPL-3.0"
 description = "Parse and compare container shipping records in Rust."
 readme = "README.md"
 repository = "https://github.com/Midnightcovn/docproc-core"
+documentation = "https://docs.rs/docproc-core"
 keywords = ["shipping", "containers", "documents", "xlsx", "comparison"]
 categories = ["parser-implementations", "text-processing"]
 include = ["src/**", "examples/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
