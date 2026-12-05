@@ -1,7 +1,25 @@
 # docproc-core
 
-Rust library for parsing and comparing container shipping records.
-Match containers across documents and report differences in weights, quantities, seals, batches and dates.
+Rust library for comparing container shipping records from packing lists and certificates.
+Matches containers across documents and reports differences in weights, quantities, seals, batches and dates.
+
+Processing happens in memory. The library makes no network requests and needs no API keys.
+
+## AI use and project status
+
+AI was used to generate and revise the code, tests, examples and documentation.
+This is an early release. The included tests use synthetic data, so passing them does not guarantee correct results on real shipping documents.
+
+## Supported inputs
+
+| Input | Support |
+| --- | --- |
+| XLSX | Container rows from recognized column headers, plus plain-text extraction |
+| DOCX | Plain-text extraction |
+| TXT / Markdown | Plain text, with replacement characters for invalid UTF-8 |
+| PDF | File-type detection only. Text extraction and OCR are not included |
+
+Comparison takes structured `Document` values. Your application must convert extracted text into container records before comparing it.
 
 ## Use
 
@@ -41,19 +59,18 @@ assert_eq!(report.containers[0].mismatch_count, 1);
 - `xlsx::inspect_columns`: inspect detected headers and field bindings.
 - `text::extract_document_text`: extract text from DOCX, XLSX, TXT and Markdown.
 - `compare::compare_documents`: compare structured records and return a serializable report.
-- `detect_format`: recognize PDF and XLSX signatures. PDF extraction and OCR need a separate parser.
-
-The library processes bytes in memory. It makes no network requests and needs no API keys.
+- `detect_format`: recognize PDF and XLSX signatures.
 
 ## Comparison rules
 
 - Container numbers ignore spacing, punctuation and case. ISO check digits are not validated.
-- Numeric dates use day-first order. Mass values must use the same units.
+- Numeric dates use day-first order. Unit labels are not validated or converted, so mass values must use the same units.
 - Commodity descriptions can produce a partial match, which does not increase the mismatch count.
 - The certificate preset excludes gross mass, tare, VGM and status. Use `DocumentKind::Other` when all fields need comparison.
-- XLSX parsing uses the first worksheet with recognized headers. Large files and unfamiliar layouts may be rejected or produce limited text.
+- XLSX parsing uses the first worksheet with recognized headers. Unrecognized columns can leave fields blank; use `inspect_columns` to check a workbook's layout.
+- Archive, worksheet and text-output limits can reject large inputs or produce limited text.
 
-This is an early release. Check results against the original documents. All included examples and fixtures use synthetic data.
+A match means the supplied fields agree under these rules. It does not verify that a shipment or its documents are complete and correct. Check findings against the originals.
 
 ## Examples and checks
 
