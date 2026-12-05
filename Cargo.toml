@@ -1,0 +1,20 @@
+[package]
+name = "docproc-core"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0"
+description = "Parse and compare container shipping records in Rust."
+readme = "README.md"
+keywords = ["shipping", "containers", "documents", "xlsx", "comparison"]
+categories = ["parser-implementations", "text-processing"]
+include = ["src/**", "examples/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+fancy-regex = "0.18"
+zip = { version = "8", default-features = false, features = ["deflate"] }
+calamine = { version = "0.34", features = ["dates"] }
+
+[dev-dependencies]
+serde_json = { version = "1.0", features = ["preserve_order"] }
+rust_xlsxwriter = "0.90"

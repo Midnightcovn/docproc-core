@@ -1,0 +1,28 @@
+/target/
+/fixtures/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local settings and credentials
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+google-client.json
+client_secret*.json
+credentials*.json
+*.pem
+*.key
+*.p12
+/.cargo/credentials
+/.cargo/credentials.toml
+
+# Generate test documents at runtime instead of committing private files.
+*.pdf
+*.docx
+*.xlsx
+*.xls
+*.csv
